@@ -1,11 +1,6 @@
 #!/usr/bin/env python3
 
-"""Start een tv-zender in Firefox en wacht tot de browser gesloten is.
 
-TV.py start dit script als kindproces en verbergt ondertussen zijn menu. Dit
-script blijft actief zolang Firefox actief is. Wanneer de gebruiker Firefox
-sluit, eindigt dit script en kan TV.py het zenderkeuzemenu opnieuw tonen.
-"""
 
 from __future__ import annotations
 
@@ -129,8 +124,6 @@ def main(argv: Sequence[str] | None = None) -> int:
     except KeyboardInterrupt:
         stop_browser(signal.SIGINT, None)
         exit_code = browser_process.wait()
-
-    # Een bewuste afsluiting vanuit TV.py is geen browserfout.
     return 0 if shutdown_requested else exit_code
 
 
